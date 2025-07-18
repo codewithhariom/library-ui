@@ -1,0 +1,72 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 15px 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px; /* Space below header */
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #f5f7f9;
+  border-radius: 10px;
+  padding: 8px 15px;
+  flex-grow: 0.6; /* Adjust width as needed */
+  max-width: 500px;
+}
+
+.search-bar .search-icon {
+  width: 20px;
+  height: 20px;
+  fill: #999;
+  margin-right: 10px;
+}
+
+.search-bar input {
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 16px;
+  color: #333;
+  width: 100%;
+}
+
+.search-bar input::placeholder {
+  color: #aaa;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.notification-icon {
+  width: 24px;
+  height: 24px;
+  fill: #666;
+  cursor: pointer;
+}
+
+.profile-details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee;
+}
+
+.profile-details span {
+  font-weight: 600;
+  color: #333;
+}

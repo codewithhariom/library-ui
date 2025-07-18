@@ -1,0 +1,68 @@
+import React from 'react';
+import './Sidebar.css'; // For Sidebar specific styles
+import { ReactComponent as BookBaseLogo } from '../assets/bookbase-logo.svg'; // Assuming you have an SVG logo
+import { ReactComponent as DiscoverIcon } from '../assets/icons/discover.svg'; // Example icons
+import { ReactComponent as CategoryIcon } from '../assets/icons/category.svg';
+import { ReactComponent as LibraryIcon } from '../assets/icons/library.svg';
+import { ReactComponent as DownloadIcon } from '../assets/icons/download.svg';
+import { ReactComponent as AudioBookIcon } from '../assets/icons/audiobook.svg';
+import { ReactComponent as FavoriteIcon } from '../assets/icons/favorite.svg';
+import { ReactComponent as SettingsIcon } from '../assets/icons/settings.svg';
+import { ReactComponent as SupportIcon } from '../assets/icons/support.svg';
+import { ReactComponent as LogoutIcon } from '../assets/icons/logout.svg';
+
+const Sidebar = () => {
+  return (
+    <aside className="sidebar">
+      <div className="sidebar-header">
+        <BookBaseLogo className="sidebar-logo" />
+        <span className="sidebar-title">My Library</span>
+      </div>
+      <nav className="sidebar-nav">
+        <ul>
+          <li className="nav-item active">
+            <DiscoverIcon className="nav-icon" />
+            <span>Discover</span>
+          </li>
+          <li className="nav-item">
+            <CategoryIcon className="nav-icon" />
+            <span>Category</span>
+          </li>
+          <li className="nav-item">
+            <LibraryIcon className="nav-icon" />
+            <span>My Library</span>
+          </li>
+          <li className="nav-item">
+            <DownloadIcon className="nav-icon" />
+            <span>Download</span>
+          </li>
+          <li className="nav-item">
+            <AudioBookIcon className="nav-icon" />
+            <span>Audio Books</span>
+          </li>
+          <li className="nav-item">
+            <FavoriteIcon className="nav-icon" />
+            <span>Favourite</span>
+          </li>
+        </ul>
+        <div className="sidebar-divider"></div>
+        <ul>
+          <li className="nav-item">
+            <SettingsIcon className="nav-icon" />
+            <span>Settings</span>
+          </li>
+          <li className="nav-item">
+            <SupportIcon className="nav-icon" />
+            <span>Support</span>
+          </li>
+          <li className="nav-item logout">
+            <LogoutIcon className="nav-icon" />
+            <span>Logout</span>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+  );
+};
+
+export default Sidebar;
