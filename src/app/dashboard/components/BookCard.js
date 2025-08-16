@@ -1,6 +1,6 @@
 import React from 'react';
 import './BookCard.css';
-import { ReactComponent as StarIcon } from '../assets/icons/star.svg'; // Star icon for rating
+import { ReactComponent as StarIcon } from '../../../assets/icons/star.svg'; // Star icon for rating
 
 const BookCard = ({ book, onBookClick }) => {
   return (

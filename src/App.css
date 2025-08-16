@@ -16,5 +16,12 @@
 .content-and-details {
   display: flex;
   gap: 20px;
-  flex-grow: 1;
+  /* flex-grow: 1; */
+}
+.main-body{
+  width: 100%;
+  background-color: #ffffff;
+  padding: 15px 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }

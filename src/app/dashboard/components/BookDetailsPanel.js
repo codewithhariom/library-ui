@@ -1,6 +1,6 @@
 import React from 'react';
 import './BookDetailsPanel.css';
-import { ReactComponent as StarIcon } from '../assets/icons/star.svg';
+import { ReactComponent as StarIcon } from '../../../assets/icons/star.svg';
 
 const BookDetailsPanel = ({ book }) => {
   if (!book) {

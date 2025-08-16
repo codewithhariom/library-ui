@@ -1,0 +1,6 @@
+.main-content {
+  flex: 1; /* Takes remaining space */
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* Space between sections */
+}

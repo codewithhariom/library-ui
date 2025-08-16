@@ -34,7 +34,7 @@
   margin: 0;
 }
 
-.sidebar-nav .nav-item {
+.nav-item {
   display: flex;
   align-items: center;
   gap: 15px;
@@ -60,7 +60,7 @@
 .sidebar-nav .nav-icon {
   width: 20px;
   height: 20px;
-  fill: currentColor; /* Inherit color from parent */
+  
 }
 
 .sidebar-divider {
@@ -75,4 +75,9 @@
 .sidebar-nav .logout:hover {
   background-color: #ffe6e6;
   color: #dc3545;
+}
+
+a {
+  text-decoration: none;
+  color: #666;
 }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './CategoriesSection.css';
-import CategoryFilter from './CategoryFilter';
+
 import BookCardSmall from './BookCardSmall';
 
 const allBooks = [
@@ -26,11 +26,7 @@ const CategoriesSection = ({ onBookSelect }) => {
       <div className="section-header">
         <h2>Categories</h2>
       </div>
-      <CategoryFilter
-        categories={categories}
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
-      />
+      
       <div className="category-books-grid">
         {filteredBooks.map((book) => (
           <BookCardSmall key={book.id} book={book} onBookClick={onBookSelect} />

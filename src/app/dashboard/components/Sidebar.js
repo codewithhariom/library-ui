@@ -1,15 +1,17 @@
 import React from 'react';
 import './Sidebar.css'; // For Sidebar specific styles
-import { ReactComponent as BookBaseLogo } from '../assets/bookbase-logo.svg'; // Assuming you have an SVG logo
-import { ReactComponent as DiscoverIcon } from '../assets/icons/discover.svg'; // Example icons
-import { ReactComponent as CategoryIcon } from '../assets/icons/category.svg';
-import { ReactComponent as LibraryIcon } from '../assets/icons/library.svg';
-import { ReactComponent as DownloadIcon } from '../assets/icons/download.svg';
-import { ReactComponent as AudioBookIcon } from '../assets/icons/audiobook.svg';
-import { ReactComponent as FavoriteIcon } from '../assets/icons/favorite.svg';
-import { ReactComponent as SettingsIcon } from '../assets/icons/settings.svg';
-import { ReactComponent as SupportIcon } from '../assets/icons/support.svg';
-import { ReactComponent as LogoutIcon } from '../assets/icons/logout.svg';
+import { ReactComponent as BookBaseLogo } from '../../../assets/bookbase-logo.svg'; // Assuming you have an SVG logo
+import { ReactComponent as DiscoverIcon } from '../../../assets/icons/discover.svg'; // Example icons
+import { ReactComponent as CategoryIcon } from '../../../assets/icons/category.svg';
+import { ReactComponent as LibraryIcon } from '../../../assets/icons/library.svg';
+import { ReactComponent as DownloadIcon } from '../../../assets/icons/download.svg';
+import { ReactComponent as AudioBookIcon } from '../../../assets/icons/audiobook.svg';
+import { ReactComponent as FavoriteIcon } from '../../../assets/icons/favorite.svg';
+import { ReactComponent as SettingsIcon } from '../../../assets/icons/settings.svg';
+import { ReactComponent as SupportIcon } from '../../../assets/icons/support.svg';
+import { ReactComponent as LogoutIcon } from '../../../assets/icons/logout.svg';
+import { ReactComponent as IssueIcon } from '../../../assets/icons/issue.svg';
+import { NavLink } from "react-router-dom";
 
 const Sidebar = () => {
   return (
@@ -22,7 +24,21 @@ const Sidebar = () => {
         <ul>
           <li className="nav-item active">
             <DiscoverIcon className="nav-icon" />
-            <span>Discover</span>
+            <NavLink to="/" activeclassname="active">
+              <span>Dashboard</span>
+            </NavLink>
+          </li>
+          <li className="nav-item">
+            <LibraryIcon className="nav-icon" />
+            <NavLink to="/books" activeclassname="active">
+              <span>Book</span>
+            </NavLink>
+          </li>
+          <li className="nav-item">
+            <IssueIcon className="nav-icon" />
+            <NavLink to="/issue-return" activeclassname="active">
+              <span>Issue / Return</span>
+            </NavLink>
           </li>
           <li className="nav-item">
             <CategoryIcon className="nav-icon" />

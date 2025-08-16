@@ -1,0 +1,18 @@
+.recommended-section .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.recommended-section .see-all {
+  text-decoration: none;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.recommended-section .books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}

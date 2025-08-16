@@ -1,8 +1,8 @@
 import React from 'react';
 import './Header.css';
-import { ReactComponent as SearchIcon } from '../assets/icons/search.svg'; // Example icon
-import { ReactComponent as NotificationIcon } from '../assets/icons/notification.svg';
-import userAvatar from '../assets/user-avatar.jpg'; // Example user avatar image
+import { ReactComponent as SearchIcon } from '../../../assets//icons/search.svg'; // Example icon
+import { ReactComponent as NotificationIcon } from '../../../assets//icons/notification.svg';
+import userAvatar from '../../../assets//user-avatar.jpg'; // Example user avatar image
 
 const Header = () => {
   return (
