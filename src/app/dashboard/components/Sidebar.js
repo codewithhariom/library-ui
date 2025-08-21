@@ -11,9 +11,20 @@ import { ReactComponent as SettingsIcon } from '../../../assets/icons/settings.s
 import { ReactComponent as SupportIcon } from '../../../assets/icons/support.svg';
 import { ReactComponent as LogoutIcon } from '../../../assets/icons/logout.svg';
 import { ReactComponent as IssueIcon } from '../../../assets/icons/issue.svg';
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { userLogout } from 'app/auth/services/authService';
 
 const Sidebar = () => {
+  const navigate = useNavigate();
+  const logout=  ()=>{
+    try{
+      userLogout()
+      navigate("/login")
+    }catch(err){
+      navigate("/login")
+    }
+  }
+
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
@@ -71,7 +82,7 @@ const Sidebar = () => {
             <SupportIcon className="nav-icon" />
             <span>Support</span>
           </li>
-          <li className="nav-item logout">
+          <li className="nav-item logout" onClick={logout}>
             <LogoutIcon className="nav-icon" />
             <span>Logout</span>
           </li>

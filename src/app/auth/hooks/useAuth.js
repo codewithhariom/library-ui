@@ -1,38 +1,35 @@
 import { useState, useEffect } from "react";
+let authState = { accessToken: null, user: null, refreshToken: null };
+
+export function setUser(user) {
+  authState = { ...authState, user };
+}
+export function setAccessToken(token) {
+  authState = { ...authState, accessToken: token };
+}
+export function setRefreshToken(token) {
+  localStorage.setItem("refreshToken", token);
+  authState = { ...authState, refreshToken: token };
+}
+export function clearAuth() {
+  authState = { accessToken: null, user: null };
+}
+
+export function getAuth() {
+  return authState;
+}
 
 export function useAuth() {
   const [isAuthenticated, setIsAuthenticated] = useState(true);
-  const [user, setUser] = useState(null);
 
   useEffect(() => {
-    // Example: Check for stored token
-    const token = localStorage.getItem("token");
-    const storedUser = localStorage.getItem("user");
-
-    if (token) {
+    const {accessToken} = getAuth();
+    if (accessToken) {
       setIsAuthenticated(true);
-      setUser(storedUser ? JSON.parse(storedUser) : null);
     } else {
       setIsAuthenticated(false);
-      setUser(null);
+      clearAuth()
     }
   }, []);
-
-  // Optional: helper to login/logout
-  const login = (token, userData) => {
-    console.log("login successful with token:", token);
-    localStorage.setItem("token", token);
-    localStorage.setItem("user", JSON.stringify(userData));
-    setIsAuthenticated(true);
-    setUser(userData);
-  };
-
-  const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    setIsAuthenticated(false);
-    setUser(null);
-  };
-
-  return { isAuthenticated, user, login, logout };
+  return { isAuthenticated };
 }
