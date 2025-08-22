@@ -1,6 +1,5 @@
 import React from "react";
 import BookForm from "../components/BookForm";
-import { Container } from "@mui/material";
 import { createBook } from "../services/bookService";
 
 export default function CreateBook() {
@@ -9,8 +8,6 @@ export default function CreateBook() {
   };
 
   return (
-    <Container  maxWidth="md" sx={{ py: { xs: 1, md: 2 } }}>
       <BookForm onSubmit={handleFormSubmit} />
-    </Container>
   );
 }

@@ -1,236 +1,196 @@
 import React, { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import {
-  TextField,
-  Box,
-  Typography,
-  Grid,
-  Autocomplete,
-  Container,
-  Paper,
-  Divider,
-  Chip,
-  Button
-} from "@mui/material";
-import { BookSchema } from "../validation/BookSchema";
-import { useNavigate } from "react-router-dom";
+import "./BookForm.css";
+import Button from "app/shared/components/Button";
 
-export default function BookForm({ onSubmit }) {
-  const {
-    register,
-    handleSubmit,
-    control,
-    formState: { errors },
-    reset,
-  } = useForm({
-    resolver: yupResolver(BookSchema),
+export default function BookForm() {
+  const [values, setValues] = useState({
+    barcode: "",
+    title: "",
+    level: "",
+    numberOfPages: "",
+    accessionNumber: "",
+    isbn: "",
+    subtitle: "",
+    language: "",
+    selfNumber: "",
+    almira: "",
+    classficationNumber: "",
+    subject: "",
+    edition: "",
+    price: "",
+    publisher: "",
+    author: "",
+    publicationDate: "",
   });
 
-  const [subjects, setSubjects] = useState(["Science", "Math", "History"]);
-  const [publishers, setPublishers] = useState(["Pearson", "Oxford", "McGraw Hill"]);
-  const [authors, setAuthors] = useState(["John Doe", "Jane Smith", "Mark Johnson"]);
-  const [languages, setLanguages] = useState(["English", "Hindi", "French"]);
-  const [titles, setBookTittle] = useState(["MODERN BOTANY", "BIOLOGY", "PRANI-VIGYAN"]);
+  const [errors, setErrors] = useState({});
 
-  const navigate = useNavigate();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [titles, setTitles] = useState(["Introduction to Algorithms", "React Basics"]);
+  const [subjects, setSubjects] = useState(["Computer Science", "Mathematics"]);
+  const [publishers, setPublishers] = useState(["Pearson", "O'Reilly"]);
+  const [authors, setAuthors] = useState(["Thomas H. Cormen", "Robert Lafore"]);
+  const [languages, setLanguages] = useState(["English", "Hindi", "Spanish"]);
 
-  const handleAddOption = (value, list, setList) => {
-    if (value && !list.includes(value)) {
-      setList([...list, value]);
+  const [adding, setAdding] = useState({
+    title: false,
+    subject: false,
+    publisher: false,
+    author: false,
+    language: false,
+  });
+
+  // 🔑 temporary state for new entry text
+  const [newEntry, setNewEntry] = useState({
+    title: "",
+    subject: "",
+    publisher: "",
+    author: "",
+    language: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setValues((v) => ({ ...v, [name]: value }));
+    setErrors((er) => ({ ...er, [name]: undefined }));
+  };
+
+  const handleSelect = (name, value) => {
+    if (value === "__new__") {
+      setAdding((a) => ({ ...a, [name]: true }));
+      setValues((v) => ({ ...v, [name]: "" }));
+    } else {
+      setValues((v) => ({ ...v, [name]: value }));
     }
   };
 
-  const submitHandler = async (data) => {
-    setIsSubmitting(true);
-    await onSubmit(data);
-    reset();
-    navigate("/books");
-    setIsSubmitting(false);
+  const saveNewEntry = (name, list, setList) => {
+    if (!newEntry[name].trim()) return;
+    if (!list.includes(newEntry[name])) {
+      setList([...list, newEntry[name]]);
+    }
+    setValues((v) => ({ ...v, [name]: newEntry[name] }));
+    setAdding((a) => ({ ...a, [name]: false }));
+    setNewEntry((ne) => ({ ...ne, [name]: "" }));
   };
 
+  const cancelNewEntry = (name) => {
+    setAdding((a) => ({ ...a, [name]: false }));
+    setNewEntry((ne) => ({ ...ne, [name]: "" }));
+  };
+
+  const validate = () => {
+    const er = {};
+    if (!values.barcode.trim()) er.barcode = "Barcode is required";
+    if (!values.title.trim()) er.title = "Title is required";
+    setErrors(er);
+    return Object.keys(er).length === 0;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    console.log("Submitting:", values);
+    alert("Submitted:\n" + JSON.stringify(values, null, 2));
+  };
+
+  const Field = ({ label, name, children }) => (
+    <div className="field">
+      <label htmlFor={name}>{label}</label>
+      {children}
+      {errors[name] && <span className="error">{errors[name]}</span>}
+    </div>
+  );
+
+  // 🔄 helper for dropdown + add new entry
+  const DropdownField = ({ label, name, list, setList, required = false }) => (
+    <Field label={label} name={name}>
+      {!adding[name] ? (
+        <select
+          name={name}
+          value={values[name] || ""}
+          onChange={(e) => handleSelect(name, e.target.value)}
+          className="input"
+          required={required}
+        >
+          <option value="">-- Select {label} --</option>
+          {list.map((item) => (
+            <option key={item} value={item}>{item}</option>
+          ))}
+          <option value="__new__">+ Add new</option>
+        </select>
+      ) : (
+        <div className="inline-input">
+          <input
+            type="text"
+            value={newEntry[name]}
+            onChange={(e) => setNewEntry({ ...newEntry, [name]: e.target.value })}
+            placeholder={`Enter new ${label.toLowerCase()}`}
+            className="input"
+            autoFocus
+          />
+          <button
+            type="button"
+            title="Save"
+            onClick={() => saveNewEntry(name, list, setList)}
+            className="btn-icon"
+          >
+            💾
+          </button>
+          <button
+            type="button"
+            title="Cancel"
+            onClick={() => cancelNewEntry(name)}
+            className="btn-icon"
+          >
+            ❌
+          </button>
+        </div>
+      )}
+    </Field>
+  );
+
   return (
-      <Paper
-        elevation={0}
-        sx={{
-          p: { xs: 2, sm: 3, md: 4 },
-          borderRadius: 4,
-          border: "1px solid",
-          borderColor: "divider",
-        }}
-      >
-        <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
-          <Typography variant="h5" fontWeight={700}>
-            <Button onClick={() => navigate(-1)} startIcon={<i className="fas fa-arrow-left"></i>}>
-              Back
-            </Button>
-            &nbsp; Book Entry
-          </Typography>
-          <Chip label="Book" variant="outlined" />
-        </Box>
+    <div className="book-form-container">
+      <h2>Book Form</h2>
+      <form onSubmit={handleSubmit} className="book-form">
+        <div className="form-grid">
 
-        <Divider sx={{ my: 2 }} />
+          {/* Barcode */}
+          <Field label="Barcode *" name="barcode">
+            <input
+              id="barcode"
+              name="barcode"
+              type="text"
+              value={values.barcode}
+              onChange={handleChange}
+              className="input"
+              required
+            />
+          </Field>
 
-        <Box component="form" noValidate onSubmit={handleSubmit(submitHandler)}>
-          <Grid container spacing={2}>
-            <Grid item xs={12} sm={6} size={4}>
-              <TextField
-                fullWidth
-                label="Barcode *"
-                {...register("barcode")}
-                error={!!errors.barcode}
-                helperText={errors.barcode?.message || " "}
-                required
-              />
-            </Grid>
+          {/* Dropdown fields */}
+          <DropdownField label="Title *" name="title" list={titles} setList={setTitles} required />
+          <DropdownField label="Subject" name="subject" list={subjects} setList={setSubjects} />
+          <DropdownField label="Publisher" name="publisher" list={publishers} setList={setPublishers} />
+          <DropdownField label="Author" name="author" list={authors} setList={setAuthors} />
+          <DropdownField label="Language" name="language" list={languages} setList={setLanguages} />
 
-            <Grid item xs={12} sm={4} size={4}>
-              <Controller
-                name="title"
-                control={control}
-                render={({ field }) => (
-                  <Autocomplete
-                    freeSolo
-                    options={titles}
-                    onChange={(e, value) => {
-                      handleAddOption(value, titles, setBookTittle);
-                      field.onChange(value);
-                    }}
-                    renderInput={(params) => <TextField {...params} label="Title" />}
-                  />
-                )}
-              />
-            </Grid>
+          {/* Other text fields */}
+          <Field label="Level" name="level"><input type="text" name="level" value={values.level} onChange={handleChange} className="input" /></Field>
+          <Field label="Number of Pages" name="numberOfPages"><input type="number" name="numberOfPages" value={values.numberOfPages} onChange={handleChange} className="input" /></Field>
+          <Field label="Accession Number" name="accessionNumber"><input type="text" name="accessionNumber" value={values.accessionNumber} onChange={handleChange} className="input" /></Field>
+          <Field label="ISBN" name="isbn"><input type="text" name="isbn" value={values.isbn} onChange={handleChange} className="input" /></Field>
+          <Field label="Subtitle" name="subtitle"><input type="text" name="subtitle" value={values.subtitle} onChange={handleChange} className="input" /></Field>
+          <Field label="Shelf Number" name="selfNumber"><input type="text" name="selfNumber" value={values.selfNumber} onChange={handleChange} className="input" /></Field>
+          <Field label="Almira" name="almira"><input type="text" name="almira" value={values.almira} onChange={handleChange} className="input" /></Field>
+          <Field label="Classification Number" name="classficationNumber"><input type="text" name="classficationNumber" value={values.classficationNumber} onChange={handleChange} className="input" /></Field>
+          <Field label="Edition" name="edition"><input type="text" name="edition" value={values.edition} onChange={handleChange} className="input" /></Field>
+          <Field label="Price" name="price"><input type="number" name="price" value={values.price} onChange={handleChange} className="input" /></Field>
+          <Field label="Publication Date" name="publicationDate"><input type="date" name="publicationDate" value={values.publicationDate} onChange={handleChange} className="input" /></Field>
+        </div>
 
-            <Grid item xs={12} sm={4} size={4}>
-              <Controller
-                name="subject"
-                control={control}
-                render={({ field }) => (
-                  <Autocomplete
-                    freeSolo
-                    options={subjects}
-                    onChange={(e, value) => {
-                      handleAddOption(value, subjects, setSubjects);
-                      field.onChange(value);
-                    }}
-                    renderInput={(params) => <TextField {...params} label="Subject" />}
-                  />
-                )}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={4} size={4}>
-              <Controller
-                name="publisher"
-                control={control}
-                render={({ field }) => (
-                  <Autocomplete
-                    freeSolo
-                    options={publishers}
-                    onChange={(e, value) => {
-                      handleAddOption(value, publishers, setPublishers);
-                      field.onChange(value);
-                    }}
-                    renderInput={(params) => <TextField {...params} label="Publisher" />}
-                  />
-                )}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={6} size={4}>
-              <Controller
-                name="author"
-                control={control}
-                render={({ field }) => (
-                  <Autocomplete
-                    freeSolo
-                    options={authors}
-                    onChange={(e, value) => {
-                      handleAddOption(value, authors, setAuthors);
-                      field.onChange(value);
-                    }}
-                    renderInput={(params) => <TextField {...params} label="Author" />}
-                  />
-                )}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={4} size={4}>
-              <Controller
-                name="language"
-                control={control}
-                render={({ field }) => (
-                  <Autocomplete
-                    freeSolo
-                    options={languages}
-                    onChange={(e, value) => {
-                      handleAddOption(value, languages, setLanguages);
-                      field.onChange(value);
-                    }}
-                    renderInput={(params) => <TextField {...params} label="Language" />}
-                  />
-                )}
-              />
-            </Grid>
-
-            <Grid item xs={12} sm={4} size={4}>
-              <TextField fullWidth label="Number of Pages" type="number" {...register("numberOfPages")} />
-            </Grid>
-            <Grid item xs={12} sm={4} size={4}>
-              <TextField fullWidth label="Accession Number" {...register("accessionNumber")} />
-            </Grid>
-            <Grid item xs={12} sm={4} size={4}>
-              <TextField fullWidth label="ISBN" {...register("isbn")} />
-            </Grid>
-            <Grid item xs={12} sm={4} size={4}>
-              <TextField fullWidth label="Subtitle" {...register("subtitle")} />
-            </Grid>
-            <Grid item xs={12} sm={4} size={4}>
-              <TextField fullWidth label="Self Number" {...register("selfNumber")} />
-            </Grid>
-            <Grid item xs={12} sm={4} size={4}>
-              <TextField fullWidth label="Almira" {...register("almira")} />
-            </Grid>
-            <Grid item xs={12} sm={4} size={4}>
-              <TextField fullWidth label="Classification Number" {...register("classficationNumber")} />
-            </Grid>
-            <Grid item xs={12} sm={4} size={4}>
-              <TextField fullWidth label="Edition" {...register("edition")} />
-            </Grid>
-            <Grid item xs={12} sm={4} size={4}>
-              <TextField fullWidth label="Price" type="number" {...register("price")} />
-            </Grid>
-            <Grid item xs={12} sm={4} size={4}>
-              <TextField
-                fullWidth
-                label="Publication Date"
-                type="date"
-                {...register("publicationDate")}
-                InputLabelProps={{ shrink: true }}
-              />
-            </Grid>
-          </Grid>
-
-          <Box mt={3} display="flex" gap={2}>
-            <Button
-              variant="contained"
-              type="submit"
-              disabled={isSubmitting}
-              sx={{ px: 3, py: 1.2, fontSize: "16px" }}
-            >
-              {isSubmitting ? "Submitting..." : "Submit"}
-            </Button>
-            <Button
-              type="button"
-              variant="outlined"
-              onClick={() => navigate(-1)}
-            >
-              Cancel
-            </Button>
-          </Box>
-        </Box>
-      </Paper>
+        <Button type="submit" className="btn-primary">Save</Button>
+      </form>
+    </div>
   );
 }

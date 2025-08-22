@@ -1,20 +1,17 @@
 .primary-button {
-  background-color: #2196F3; /* A vibrant blue similar to the image */
-  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 10px;
   border: none;
-  padding: 7px 14px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Example font */
-  font-size: 13px;
-  font-weight: 500;
-  border-radius: 6px; /* Similar rounded corners */
   cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
-  transition: all 0.3s ease;
+  font-weight: 600;
+  background: #111827;
+  color: white;
+  align-self: flex-start;
 }
 
 .primary-button:hover {
-  background-color: #1E88E5; /* Slightly darker blue on hover */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* More pronounced shadow */
+  background: #1f2937;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
 .primary-button:active {
@@ -23,22 +20,16 @@
 }
 
 .secondary-button {
-  background-color: #FFFFFF;
-  color: #2196F3;
-  border: 2px solid #2196F3; /* Blue border */
-  padding: 7px 14px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  border-radius: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: white;
   cursor: pointer;
-  transition: all 0.3s ease;
+  font-weight: 600;
 }
 
 .secondary-button:hover {
-  background-color: #E3F2FD; /* A very light blue background on hover */
-  color: #1976D2;
-  border-color: #1976D2;
+  background: #f9fafb;
 }
 
 .secondary-button:active {
