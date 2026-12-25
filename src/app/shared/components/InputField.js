@@ -13,6 +13,8 @@ export default function InputField({ label, name, type = "text", value, onChange
         onChange={onChange}
         className="input"
         required={required}
+        aria-invalid={errors?.[name] ? true : undefined}
+        aria-describedby={errors?.[name] ? `${name}-error` : undefined}
       />
     </Field>
   );

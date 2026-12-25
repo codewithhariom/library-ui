@@ -1,6 +1,17 @@
-.main-content {
-  flex: 1; /* Takes remaining space */
-  display: flex;
-  flex-direction: column;
-  gap: 30px; /* Space between sections */
+.main-content { display: grid; gap: 16px; }
+.main-content section {
+  min-width: 0;
+  padding: clamp(15px, 2vw, 22px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
+.main-content .section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.main-content h2 { margin: 0; font-size: 1.05rem; }

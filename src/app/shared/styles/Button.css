@@ -1,129 +1,25 @@
-.primary-button {
-  padding: 10px 16px;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  font-weight: 600;
-  background: #111827;
-  color: white;
-  align-self: flex-start;
-}
-
-.primary-button:hover {
-  background: #1f2937;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.primary-button:active {
-  background-color: #1976D2; /* Even darker blue on click */
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); /* Inset shadow effect */
-}
-
-.secondary-button {
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid #d1d5db;
-  background: white;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.secondary-button:hover {
-  background: #f9fafb;
-}
-
-.secondary-button:active {
-  background-color: #BBDEFB;
-}
-
-.subtle-button {
-  background: none;
-  border: none;
-  color: #424242; /* A dark gray similar to the text in the image */
-  padding: 5px 10px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 14px;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.2s ease;
-}
-
-.subtle-button:hover {
-  background-color: #F5F5F5; /* A light gray background on hover */
-  color: #212121;
-}
-
-.subtle-button:active {
-  background-color: #E0E0E0;
-}
-
-.action-buttons {
-  display: flex;
-  gap: 8px; /* Adds spacing between the buttons */
-  justify-content: center; /* Centers the buttons within the table cell */
-}
-
-.action-buttons button {
-  background-color: transparent;
-  border: 1px solid #ccc;
-  color: #555;
-  padding: 3px 6px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 11px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  display: flex;
+.primary-button, .secondary-button, .subtle-button, .btn-primary, .btn-secondary, .action-buttons button, .action-buttons a {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.action-buttons button i {
-  /* This CSS is for the icon itself to give it a little space */
-  margin: 0;
-}
-.action-buttons .action-button-edit:hover {
-  background-color: #E3F2FD; /* Light blue hover background */
-  border-color: #2196F3;
-  color: #2196F3;
-}
-
-.action-buttons .action-button-delete:hover {
-  background-color: #FFEBEE; /* Light red hover background */
-  border-color: #F44336;
-  color: #F44336;
-}
-
-.action-buttons .action-button-view:hover {
-  background-color: #E8F5E9; /* Light green hover background */
-  border-color: #4CAF50;
-  color: #4CAF50;
-}
-
-.back-btn {
-  background: none;
-  border: none;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: 650 .83rem/1.25 var(--font-sans);
+  text-decoration: none;
   cursor: pointer;
-  padding: 0;
-  color: #333; /* change to match your theme */
-  font-size: 20px;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.back-btn:hover {
-  color: #000;
-}
-
-.back-button-basic {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  color: #333; /* Dark gray for visibility */
-  transition: color 0.2s;
-}
-
-.back-button-basic:hover {
-  color: #007bff;
-}
+.primary-button, .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.primary-button:hover, .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.secondary-button:hover, .btn-secondary:hover, .subtle-button:hover, .action-buttons a:hover, .action-buttons button:hover { background: var(--accent-soft); border-color: #b7d6d1; }
+button:disabled { cursor: default; opacity: .55; }
+.subtle-button { border-color: transparent; }
+.action-buttons { display: flex; gap: 5px; align-items: center; white-space: nowrap; }
+.action-buttons button, .action-buttons a { min-height: 32px; padding: 4px 8px; font-size: .76rem; }
+.action-buttons .action-button-delete { color: var(--danger); }

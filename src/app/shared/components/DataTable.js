@@ -34,10 +34,11 @@ export default function DataTable({ columns, data, defaultPageSize = 10, navigat
   const totalRecords = filteredData.length;
   const totalPages = Math.ceil(totalRecords / pageSize);
 
-  const startIndex = (currentPage - 1) * pageSize;
+  const page = Math.min(currentPage, totalPages || 1);
+  const startIndex = (page - 1) * pageSize;
   const paginatedData = filteredData.slice(startIndex, startIndex + pageSize);
 
-  const handlePrev = () => setCurrentPage((p) => Math.max(p - 1, 1));
+  const handlePrev = () => setCurrentPage((p) => Math.max(Math.min(p, page) - 1, 1));
   const handleNext = () => setCurrentPage((p) => Math.min(p + 1, totalPages));
 
   const handlePageSizeChange = (e) => {
@@ -46,16 +47,23 @@ export default function DataTable({ columns, data, defaultPageSize = 10, navigat
   };
 
   const exportCSV = () => {
-    const headers = columns.map(col => col.Header).join(",");
-    const rows = data
-      .map(row => columns.map(col => `"${row[col.accessor] ?? ""}"`).join(","))
-      .join("\n");
-
-    const csvContent = `data:text/csv;charset=utf-8,${headers}\n${rows}`;
+    const exportColumns = columns.filter(({ accessor }) => accessor !== "action");
+    const escape = (rawValue) => {
+      const value = String(rawValue ?? "");
+      const safeValue = typeof rawValue === "string" && /^[\s]*[=+@-]/.test(value) ? "'" + value : value;
+      return '"' + safeValue.replaceAll('"', '""') + '"';
+    };
+    const rows = [
+      exportColumns.map(({ Header }) => escape(Header)),
+      ...filteredData.map((row) => exportColumns.map(({ accessor }) => escape(row[accessor]))),
+    ];
+    const blob = new Blob([rows.map((row) => row.join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.href = encodeURI(csvContent);
+    link.href = url;
     link.download = "data.csv";
     link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
   };
 
   const exportPDF = () => {
@@ -69,10 +77,10 @@ export default function DataTable({ columns, data, defaultPageSize = 10, navigat
   };
 
   return (
-    <>
+    <div className="data-table-panel">
       <div className="table-actions">
         <div className="table-actions-left">
-          <label>
+          <label>Rows per page
             <select value={pageSize} onChange={handlePageSizeChange}>
               {[10, 20, 30, 50, 100].map(size => (
                 <option key={size} value={size}>
@@ -83,17 +91,18 @@ export default function DataTable({ columns, data, defaultPageSize = 10, navigat
           </label>
         </div>
         <div className="table-actions-right">
-          <Button onClick={exportCSV} className={'secondary-button'} >CSV</Button>
-          <Button onClick={exportPDF} className={'secondary-button'} >PDF</Button>
+          <Button onClick={exportCSV} className={'secondary-button'} aria-label="Export CSV">CSV</Button>
+          <Button onClick={exportPDF} className={'secondary-button'} aria-label="Export PDF">PDF</Button>
           {navigateRoute && <Button onClick={() => navigate(navigateRoute)} className={'primary-button'} >Add</Button>}
         </div>
       </div>
 
+      <div className="table-scroll" role="region" aria-label="Table records" tabIndex={0}>
       <table className="data-table">
         <thead>
           <tr>
             {columns.map((col) => (
-              <th key={col.accessor}>{col.Header}</th>
+              <th key={col.accessor} scope="col">{col.Header}</th>
             ))}
           </tr>
           <tr className="filter-row">
@@ -102,7 +111,8 @@ export default function DataTable({ columns, data, defaultPageSize = 10, navigat
                 {col.accessor !== 'action' && (
                   <input
                     type="text"
-                    placeholder={`Filter by ${col.Header}`}
+                    placeholder="Filter…"
+                    aria-label={`Filter by ${col.Header}`}
                     value={filters[col.accessor] || ''}
                     onChange={handleFilterChange(col.accessor)}
                     className="filter-input"
@@ -115,7 +125,7 @@ export default function DataTable({ columns, data, defaultPageSize = 10, navigat
         <tbody>
           {paginatedData.length > 0 ? (
             paginatedData.map((row, i) => (
-              <tr key={i}>
+              <tr key={row._id || row.id || i}>
                 {columns.map((col) => (
                   <td key={col.accessor}>
                     {col.Cell ? (
@@ -129,30 +139,31 @@ export default function DataTable({ columns, data, defaultPageSize = 10, navigat
             ))
           ) : (
             <tr>
-              <td colSpan={columns.length} style={{ textAlign: "center" }}>
-                No data available
+              <td colSpan={columns.length} className="table-empty">
+                {data.length ? "No records match these filters." : "No records to display."}
               </td>
             </tr>
           )}
         </tbody>
       </table>
+      </div>
 
       <div className="pagination">
         <div className="pagination-info">
-          Total Records: <strong>{totalRecords}</strong>
+          <strong>{totalRecords}</strong> {totalRecords === 1 ? "record" : "records"}
         </div>
         <div className="pagination-controls">
-          <button onClick={handlePrev} disabled={currentPage === 1}>
-            Prev
+          <button onClick={handlePrev} disabled={page === 1}>
+            Previous
           </button>
           <span>
-            Page {currentPage} of {totalPages}
+            Page {page} of {totalPages || 1}
           </span>
-          <button onClick={handleNext} disabled={currentPage === totalPages}>
+          <button onClick={handleNext} disabled={page >= totalPages}>
             Next
           </button>
         </div>
       </div>
-    </>
+    </div>
   );
 }

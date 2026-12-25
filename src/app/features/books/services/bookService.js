@@ -1,4 +1,4 @@
-import { getRequest, postRequest } from "app/shared/services/httpService"
+import { deleteRequest, getRequest, postRequest, putRequest } from "app/shared/services/httpService"
 
 export const createBook = async (bookData) => {
     try{
@@ -15,3 +15,8 @@ export const getBook = async () => {
         throw error;
     }
 }
+export async function getBookById(id) {
+  return (await getRequest(`/book/${id}`)).data;
+}
+export const updateBook = (id, values) => putRequest(`/book/${id}`, values);
+export const deleteBook = (id) => deleteRequest(`/book/${id}`);

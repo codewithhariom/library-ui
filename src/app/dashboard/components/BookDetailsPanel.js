@@ -1,52 +1,20 @@
-import React from 'react';
-import './BookDetailsPanel.css';
-import { ReactComponent as StarIcon } from '../../../assets/icons/star.svg';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from "@mui/material";
+import { Link } from "react-router-dom";
 
-const BookDetailsPanel = ({ book }) => {
-  if (!book) {
-    return (
-      <div className="book-details-panel placeholder">
-        Select a book to see details
-      </div>
-    );
-  }
-
+export default function BookDetailsPanel({ book, onClose }) {
   return (
-    <div className="book-details-panel">
-      <img src={book.cover} alt={book.title} className="detail-book-cover" />
-      <h2 className="detail-book-title">{book.title}</h2>
-      <p className="detail-book-author">{book.author}</p>
-
-      <div className="detail-stats">
-        <div className="stat-item">
-          <strong>320</strong>
-          <span>Pages</span>
-        </div>
-        <div className="stat-item">
-          <strong>{book.rating}</strong>
-          <span>Rating</span>
-        </div>
-        <div className="stat-item">
-          <strong>110</strong>
-          <span>Reviews</span>
-        </div>
-      </div>
-
-      <div className="detail-rating-stars">
-        {[...Array(5)].map((_, i) => (
-          <StarIcon key={i} className={i < Math.floor(book.rating) ? 'star-filled' : 'star-empty'} />
-        ))}
-      </div>
-
-      <p className="detail-description">
-        Company of One offers a refreshingly original business strategy that's focused
-        on empowerment to bring more benefits out of life. Having small provides one with the freedom to
-        pursue more meaningful pleasures in life - and avoid the headaches that growth often brings.
-      </p>
-
-      <button className="read-now-button">Read Now</button>
-    </div>
+    <Dialog open onClose={onClose} fullWidth maxWidth="xs" aria-labelledby="selected-book-title">
+      <DialogTitle id="selected-book-title">{book.title}</DialogTitle>
+      <DialogContent>
+        <Typography color="text.secondary">{book.author}</Typography>
+        {book.subtitle && <Typography sx={{ mt: 1 }}>{book.subtitle}</Typography>}
+        <Typography sx={{ mt: 2 }}>{book.availableQuantity ?? 0} copies available</Typography>
+        {book.numberOfPages != null && <Typography>{book.numberOfPages} pages</Typography>}
+      </DialogContent>
+      <DialogActions>
+        <Button onClick={onClose}>Close</Button>
+        <Button component={Link} to={`/books/${book._id}`} variant="contained">View catalog entry</Button>
+      </DialogActions>
+    </Dialog>
   );
-};
-
-export default BookDetailsPanel;
+}

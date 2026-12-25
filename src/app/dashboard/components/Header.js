@@ -1,25 +1,27 @@
-import React from 'react';
-import './Header.css';
-import { ReactComponent as SearchIcon } from '../../../assets//icons/search.svg'; // Example icon
-import { ReactComponent as NotificationIcon } from '../../../assets//icons/notification.svg';
-import userAvatar from '../../../assets//user-avatar.jpg'; // Example user avatar image
+import { Link, useLocation } from "react-router-dom";
+import "./Header.css";
+import InterfaceIcon from "app/shared/components/InterfaceIcon";
 
-const Header = () => {
+const sections = {
+  dashboard: "Dashboard", books: "Books", "issue-return": "Issue / Return", directory: "Library directory",
+  "master-entry": "Master Entry", requests: "Requests", reports: "Reports", settings: "Library settings", users: "Registered users", account: "Account",
+};
+
+export default function Header({ menuOpen, onMenuToggle }) {
+  const { pathname } = useLocation();
+  const section = sections[pathname.split("/")[1]] || "Library";
   return (
     <header className="header">
-      <div className="search-bar">
-        <SearchIcon className="search-icon" />
-        <input type="text" placeholder="Search your favourite books" />
+      <div className="header-context">
+        <button type="button" className="header-menu" aria-controls="library-sidebar" aria-expanded={menuOpen} onClick={onMenuToggle}>
+          <InterfaceIcon name="menu" /><span>Menu</span>
+        </button>
+        <span className="header-section">{section}</span>
       </div>
-      <div className="user-profile">
-        <NotificationIcon className="notification-icon" />
-        <div className="profile-details">
-          <img src={userAvatar} alt="User Avatar" className="user-avatar" />
-          <span>Rologun</span>
-        </div>
+      <div className="header-actions">
+        <Link to="/books" className="header-link"><InterfaceIcon name="search" /><span>Find a book</span></Link>
+        <Link to="/account" className="header-link header-account"><InterfaceIcon name="user" /><span>Account</span></Link>
       </div>
     </header>
   );
-};
-
-export default Header;
+}

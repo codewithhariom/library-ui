@@ -1,95 +1,90 @@
-import React from 'react';
-import './Sidebar.css'; // For Sidebar specific styles
-import { ReactComponent as BookBaseLogo } from '../../../assets/bookbase-logo.svg'; // Assuming you have an SVG logo
-import { ReactComponent as DiscoverIcon } from '../../../assets/icons/discover.svg'; // Example icons
-import { ReactComponent as CategoryIcon } from '../../../assets/icons/category.svg';
-import { ReactComponent as LibraryIcon } from '../../../assets/icons/library.svg';
-import { ReactComponent as DownloadIcon } from '../../../assets/icons/download.svg';
-import { ReactComponent as AudioBookIcon } from '../../../assets/icons/audiobook.svg';
-import { ReactComponent as FavoriteIcon } from '../../../assets/icons/favorite.svg';
-import { ReactComponent as SettingsIcon } from '../../../assets/icons/settings.svg';
-import { ReactComponent as SupportIcon } from '../../../assets/icons/support.svg';
-import { ReactComponent as LogoutIcon } from '../../../assets/icons/logout.svg';
-import { ReactComponent as IssueIcon } from '../../../assets/icons/issue.svg';
-import { NavLink, useNavigate } from "react-router-dom";
-import { userLogout } from 'app/auth/services/authService';
+import "./Sidebar.css";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { userLogout } from "app/auth/services/authService";
+import { masterTypes } from "app/features/directory/directoryCatalog";
+import InterfaceIcon from "app/shared/components/InterfaceIcon";
 
-const Sidebar = () => {
+const menus = [
+  { label: "Dashboard", icon: "grid", to: "/dashboard" },
+  { label: "Books", icon: "book", options: [
+    ["Manage Books", "/books/stock"], ["Catalog", "/books"], ["Book Lost", "/books/stock?view=lost"],
+    ["Book Lost Details", "/books/stock?view=loss-history"], ["Add book", "/books/create"], ["Import books", "/books/import"],
+  ] },
+  { label: "Issue / Return", icon: "issue", to: "/issue-return" },
+  { label: "Users", icon: "users", options: [
+    ["Students", "/directory?type=students"], ["Employees", "/directory?type=employees"], ["Registered users", "/users"],
+  ] },
+  { label: "Request", icon: "document", options: [
+    ["Card requests", "/requests?type=registration"], ["Book requests", "/requests?type=book"],
+  ] },
+  { label: "Reports", icon: "chart", options: [
+    ["Student report", "/reports?report=students"], ["Book issue", "/reports?report=issued"], ["Books returned", "/reports?report=returned"],
+  ] },
+  { label: "Master Entry", icon: "layers", to: "/master-entry" },
+  { label: "Notice", icon: "bell" },
+  { label: "Log", icon: "log", options: [["Account", "/account"]] },
+];
+
+function closeMenu(event) {
+  event.currentTarget.closest("details").open = false;
+}
+
+export default function Sidebar({ onNavigate }) {
   const navigate = useNavigate();
-  const logout=  ()=>{
-    try{
-      userLogout()
-      navigate("/login")
-    }catch(err){
-      navigate("/login")
+  const location = useLocation();
+  const current = location.pathname + location.search;
+  const directoryType = new URLSearchParams(location.search).get("type");
+  const onMasterPage = location.pathname === "/settings" ||
+    (location.pathname === "/directory" && Object.hasOwn(masterTypes, directoryType));
+
+  async function logout() {
+    try {
+      await userLogout();
+    } finally {
+      navigate("/login", { replace: true });
     }
   }
 
   return (
-    <aside className="sidebar">
+    <aside className="sidebar" id="library-sidebar">
       <div className="sidebar-header">
-        <BookBaseLogo className="sidebar-logo" />
+        <InterfaceIcon name="book" className="sidebar-logo" />
         <span className="sidebar-title">My Library</span>
       </div>
-      <nav className="sidebar-nav">
+      <nav className="sidebar-nav" aria-label="Library navigation">
         <ul>
-          <li className="nav-item active">
-            <DiscoverIcon className="nav-icon" />
-            <NavLink to="/" activeclassname="active">
-              <span>Dashboard</span>
-            </NavLink>
-          </li>
-          <li className="nav-item">
-            <LibraryIcon className="nav-icon" />
-            <NavLink to="/books" activeclassname="active">
-              <span>Book</span>
-            </NavLink>
-          </li>
-          <li className="nav-item">
-            <IssueIcon className="nav-icon" />
-            <NavLink to="/issue-return" activeclassname="active">
-              <span>Issue / Return</span>
-            </NavLink>
-          </li>
-          <li className="nav-item">
-            <CategoryIcon className="nav-icon" />
-            <span>Category</span>
-          </li>
-          <li className="nav-item">
-            <LibraryIcon className="nav-icon" />
-            <span>My Library</span>
-          </li>
-          <li className="nav-item">
-            <DownloadIcon className="nav-icon" />
-            <span>Download</span>
-          </li>
-          <li className="nav-item">
-            <AudioBookIcon className="nav-icon" />
-            <span>Audio Books</span>
-          </li>
-          <li className="nav-item">
-            <FavoriteIcon className="nav-icon" />
-            <span>Favourite</span>
-          </li>
-        </ul>
-        <div className="sidebar-divider"></div>
-        <ul>
-          <li className="nav-item">
-            <SettingsIcon className="nav-icon" />
-            <span>Settings</span>
-          </li>
-          <li className="nav-item">
-            <SupportIcon className="nav-icon" />
-            <span>Support</span>
-          </li>
-          <li className="nav-item logout" onClick={logout}>
-            <LogoutIcon className="nav-icon" />
-            <span>Logout</span>
-          </li>
+          {menus.map(({ label, icon, to, options }) => (
+            <li key={label}>
+              {to ? (
+                <NavLink className={`nav-item${label === "Master Entry" && onMasterPage ? " active" : ""}`} to={to} end onClick={onNavigate}>
+                  <InterfaceIcon name={icon} className="nav-icon" /><span>{label}</span>
+                </NavLink>
+              ) : options ? (
+                <details className="sidebar-group">
+                  <summary className={options.some(([, href]) => href === current) ? "nav-item active" : "nav-item"}>
+                    <InterfaceIcon name={icon} className="nav-icon" /><span>{label}</span>
+                    <InterfaceIcon name="chevron" className="sidebar-chevron" />
+                  </summary>
+                  <ul className="sidebar-submenu">
+                    {options.map(([text, href]) => (
+                      <li key={href}>
+                        <Link to={href} aria-current={href === current ? "page" : undefined} onClick={(event) => { closeMenu(event); onNavigate(); }}>{text}</Link>
+                      </li>
+                    ))}
+                    {label === "Log" && <li>
+                      <button type="button" className="sidebar-logout" onClick={logout}>Logout</button>
+                    </li>}
+                  </ul>
+                </details>
+              ) : (
+                <span className="nav-item sidebar-unavailable" aria-disabled="true" title="No notice page is configured">
+                  <InterfaceIcon name={icon} className="nav-icon" /><span>{label}</span>
+                </span>
+              )}
+            </li>
+          ))}
         </ul>
       </nav>
     </aside>
   );
-};
-
-export default Sidebar;
+}

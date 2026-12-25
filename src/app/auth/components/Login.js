@@ -4,20 +4,14 @@ import { toast } from "react-toastify";
 import { userLogin } from "../services/authService";
 import { constants } from "app/shared/utils/constant";
 
-import {
-  Box,
-  Button,
-  TextField,
-  Typography,
-  Paper,
-  Avatar,
-  CircularProgress,
-} from "@mui/material";
+import { Alert, Button, CircularProgress, TextField } from "@mui/material";
+import InterfaceIcon from "app/shared/components/InterfaceIcon";
+import "./Login.css";
 
 export default function Login() {
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -27,88 +21,37 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      const response = await userLogin({ email, password });
+      const account = identifier.trim();
+      const credentials = account.includes("@") ? { email: account } : { username: account };
+      const response = await userLogin({ ...credentials, password });
       if (response) {
         toast.success("Login successful!");
         navigate("/dashboard");
       }
     } catch (err) {
-      setError(err.data?.error || constants.LOGIN_FEATURE);
-      toast.error(err.data?.error || constants.LOGIN_FEATURE);
+      setError(err.message || constants.LOGIN_FEATURE);
+      toast.error(err.message || constants.LOGIN_FEATURE);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <Box
-      sx={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100vw",
-        height: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        bgcolor: "#f5f5f5",
-        overflow: "hidden",
-      }}
-    >
-      <Paper
-        elevation={6}
-        sx={{
-          p: 4,
-          width: 350,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          borderRadius: 3,
-        }}
-      >
-        <Avatar sx={{ m: 1, bgcolor: "primary.main" }} />
-        <Typography component="h1" variant="h5" gutterBottom>
-          Login
-        </Typography>
-
-        <Box component="form" onSubmit={handleSubmit} sx={{ mt: 1, width: "100%" }}>
-          {error && (
-            <Typography color="error" sx={{ mb: 1, fontSize: "0.9rem" }}>
-              {error}
-            </Typography>
-          )}
-
-          <TextField
-            margin="normal"
-            required
-            fullWidth
-            label="Email Address"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-
-          <TextField
-            margin="normal"
-            required
-            fullWidth
-            label="Password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-
-          <Button
-            type="submit"
-            fullWidth
-            variant="contained"
-            disabled={loading}
-            sx={{ mt: 3, mb: 2, py: 1 }}
-          >
-            {loading ? <CircularProgress size={24} color="inherit" /> : "Login"}
+    <main className="login-page">
+      <section className="login-card" aria-labelledby="login-title">
+        <div className="login-brand"><InterfaceIcon name="book" />My Library</div>
+        <h1 id="login-title">Sign in</h1>
+        <form className="login-form" onSubmit={handleSubmit}>
+          {error && <Alert severity="error">{error}</Alert>}
+          <TextField required fullWidth label="Email address or username" autoComplete="username"
+            value={identifier} onChange={(event) => setIdentifier(event.target.value)} />
+          <TextField required fullWidth label="Password" type="password" autoComplete="current-password"
+            value={password} onChange={(event) => setPassword(event.target.value)} />
+          <Button type="submit" fullWidth variant="contained" disabled={loading}>
+            {loading ? <><CircularProgress size={16} color="inherit" sx={{ mr: 1 }} />Signing in</> : "Sign in"}
           </Button>
-        </Box>
-      </Paper>
-    </Box>
+        </form>
+      </section>
+    </main>
   );
 }

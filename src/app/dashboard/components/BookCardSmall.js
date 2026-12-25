@@ -1,14 +1,10 @@
-import React from 'react';
-import './BookCardSmall.css'; // Specific styles for smaller cards
+import "./BookCard.css";
 
-const BookCardSmall = ({ book, onBookClick }) => {
+export default function BookCardSmall({ book, onBookClick }) {
   return (
-    <div className="book-card-small" onClick={() => onBookClick(book)}>
-      <img src={book.cover} alt={book.title} className="book-cover-small" />
-      <h4 className="book-title-small">{book.title}</h4>
-      <p className="book-author-small">{book.author}</p>
-    </div>
+    <button type="button" className="book-card-small" onClick={() => onBookClick(book)}>
+      <span className="book-title-small">{book.title}</span>
+      <span className="book-author-small">{book.author}</span>
+    </button>
   );
-};
-
-export default BookCardSmall;
+}

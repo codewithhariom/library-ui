@@ -1,72 +1,47 @@
 .header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 14px;
+  min-height: 65px;
+  padding: 10px clamp(16px, 3vw, 42px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-context, .header-actions { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.header-section { font-weight: 650; overflow-wrap: anywhere; }
+.header-link, .header-menu {
+  display: inline-flex;
   align-items: center;
-  background-color: #ffffff;
-  padding: 15px 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-  margin-top: -0.7rem;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 11px;
+  min-height: 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 620;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
 }
 
-.search-bar {
-  display: flex;
-  align-items: center;
-  background-color: #f5f7f9;
-  border-radius: 10px;
-  padding: 8px 15px;
-  flex-grow: 0.6; /* Adjust width as needed */
-  max-width: 500px;
+.header-link:hover, .header-menu:hover { background: var(--accent-soft); }
+.header-link svg { width: 16px; height: 16px; }
+.header-menu { display: none; cursor: pointer; }
+
+@media (max-width: 820px) {
+  .header-menu { display: inline-flex; }
+}
+@media (max-width: 510px) {
+  .header { gap: 9px; flex-wrap: wrap; }
+  .header-context, .header-actions { gap: 7px; }
+  .header-link, .header-menu { padding-inline: 8px; }
 }
 
-.search-bar .search-icon {
-  width: 20px;
-  height: 20px;
-  fill: #999;
-  margin-right: 10px;
-}
-
-.search-bar input {
-  border: none;
-  background: none;
-  outline: none;
-  font-size: 16px;
-  color: #333;
-  width: 100%;
-}
-
-.search-bar input::placeholder {
-  color: #aaa;
-}
-
-.user-profile {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.notification-icon {
-  width: 24px;
-  height: 24px;
-  fill: #666;
-  cursor: pointer;
-}
-
-.profile-details {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.user-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #eee;
-}
-
-.profile-details span {
-  font-weight: 600;
-  color: #333;
+@media (max-width: 820px) {
+  .header { position: sticky; z-index: 13; top: 0; }
 }

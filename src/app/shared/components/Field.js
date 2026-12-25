@@ -6,7 +6,7 @@ export default function Field({ label, name, errors, children }) {
     <div className="field">
       <label htmlFor={name}>{label}</label>
       {children}
-      {errors[name] && <span className="error">{errors[name]}</span>}
+      {errors?.[name] && <span id={`${name}-error`} className="error" role="alert">{errors[name]}</span>}
     </div>
   );
 }

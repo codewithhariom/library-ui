@@ -1,11 +1,27 @@
+import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
-import { useAuth } from "../../auth/hooks/useAuth";
+import { clearAuth, getAuth } from "app/auth/hooks/useAuth";
+import { restoreSession } from "../services/httpService";
+import Loader from "./Loader";
 
 export default function RequireAuth() {
-  const { isAuthenticated} = useAuth();
-  if (false) {
-    return <Navigate to="/login" replace />;
-  }
+  const [authenticated, setAuthenticated] = useState(() => getAuth().accessToken ? true : null);
 
-  return <Outlet />;
+  useEffect(() => {
+    if (authenticated !== null) return;
+    let active = true;
+    restoreSession().then(
+      (token) => { if (active) setAuthenticated(Boolean(token)); },
+      () => {
+        if (active) {
+          clearAuth();
+          setAuthenticated(false);
+        }
+      }
+    );
+    return () => { active = false; };
+  }, [authenticated]);
+
+  if (authenticated === null) return <Loader />;
+  return authenticated ? <Outlet /> : <Navigate to="/login" replace />;
 }

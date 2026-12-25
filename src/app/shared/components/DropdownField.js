@@ -35,11 +35,14 @@ export default function DropdownField({ label, name, list, setList, values, setV
     <Field label={label} name={name} errors={errors}>
       {!adding ? (
         <select
+          id={name}
           name={name}
           value={values[name] || ""}
           onChange={handleSelect}
           className="input"
           required={required}
+          aria-invalid={errors?.[name] ? true : undefined}
+          aria-describedby={errors?.[name] ? `${name}-error` : undefined}
         >
           <option value="">-- Select {label} --</option>
           {list.map(item => (
@@ -50,6 +53,7 @@ export default function DropdownField({ label, name, list, setList, values, setV
       ) : (
         <div className="inline-input">
           <input
+            id={name}
             type="text"
             value={newEntryValue}
             onChange={(e) => setNewEntryValue(e.target.value)}
@@ -57,11 +61,11 @@ export default function DropdownField({ label, name, list, setList, values, setV
             className="input"
             autoFocus
           />
-          <button type="button" title="Save" onClick={saveNewEntry} className="btn-icon">
-            💾
+          <button type="button" aria-label="Save new value" title="Save" onClick={saveNewEntry} className="btn-icon">
+            <i className="fas fa-check" aria-hidden="true" />
           </button>
-          <button type="button" title="Cancel" onClick={cancelNewEntry} className="btn-icon">
-            ❌
+          <button type="button" aria-label="Cancel new value" title="Cancel" onClick={cancelNewEntry} className="btn-icon">
+            <i className="fas fa-times" aria-hidden="true" />
           </button>
         </div>
       )}

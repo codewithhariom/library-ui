@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 let authState = { accessToken: null, user: null, refreshToken: null };
 
 export function setUser(user) {
@@ -12,24 +11,11 @@ export function setRefreshToken(token) {
   authState = { ...authState, refreshToken: token };
 }
 export function clearAuth() {
-  authState = { accessToken: null, user: null };
+  localStorage.removeItem("refreshToken");
+  authState = { accessToken: null, user: null, refreshToken: null };
 }
 
 export function getAuth() {
   return authState;
 }
 
-export function useAuth() {
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
-
-  useEffect(() => {
-    const {accessToken} = getAuth();
-    if (accessToken) {
-      setIsAuthenticated(true);
-    } else {
-      setIsAuthenticated(false);
-      clearAuth()
-    }
-  }, []);
-  return { isAuthenticated };
-}

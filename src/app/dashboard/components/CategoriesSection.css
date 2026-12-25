@@ -1,9 +1,3 @@
-.categories-section .section-header {
-  margin-bottom: 1rem;
-}
-
-.categories-section .category-books-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 1rem;
-}
+.categories-section .section-header { margin-bottom: 12px; }
+.categories-section .section-header .MuiTextField-root { min-width: min(155px, 100%); }
+.categories-section .category-books-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; }

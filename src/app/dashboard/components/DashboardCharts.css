@@ -1,0 +1,54 @@
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.dashboard-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.dashboard-chart h2 { margin: 0; font-size: 1.04rem; letter-spacing: -0.012em; }
+.dashboard-chart-heading > span { color: var(--muted); font-size: .82rem; }
+.stock-chart { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.stock-chart-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; color: var(--muted); font-size: .81rem; }
+.stock-chart-label strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.stock-chart-track { height: 6px; background: #edf2f3; border-radius: 10px; overflow: hidden; }
+.stock-chart-track span { display: block; height: 100%; border-radius: inherit; }
+
+.loan-chart { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.loan-chart-ring {
+  width: 116px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--accent) var(--returned-share), #8daab3 var(--returned-share));
+}
+.loan-chart-ring.is-empty { background: #edf2f3; }
+.loan-chart-ring > div {
+  width: 77%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.loan-chart-ring strong { font-size: 1.28rem; line-height: 1.15; }
+.loan-chart-ring span { font-size: .73rem; color: var(--muted); }
+.loan-chart-legend { min-width: min(100%, 115px); flex: 1; display: grid; gap: 10px; margin: 0; }
+.loan-chart-legend div, .loan-chart-legend dt { display: flex; align-items: center; gap: 6px; }
+.loan-chart-legend div { justify-content: space-between; }
+.loan-chart-legend dt { color: var(--muted); font-size: .82rem; }
+.loan-chart-legend dd { font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+.loan-chart-legend dt span { width: 8px; height: 8px; border-radius: 50%; background: #8daab3; }
+.loan-chart-legend div + div dt span { background: var(--accent); }
+
+@media (max-width: 650px) { .dashboard-charts { grid-template-columns: minmax(0, 1fr); } }

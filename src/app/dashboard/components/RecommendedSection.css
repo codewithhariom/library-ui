@@ -1,18 +1,4 @@
-.recommended-section .section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.recommended-section .see-all {
-  text-decoration: none;
-  color: #007bff;
-  font-weight: bold;
-}
-
-.recommended-section .books-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1rem;
-}
+.recommended-section .section-header { margin-bottom: 12px; }
+.recommended-section .see-all { font-size: .85rem; font-weight: 650; }
+.recommended-section .books-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 11px; }
+.recommended-section > p { margin: 12px 0 0; color: var(--muted); }
