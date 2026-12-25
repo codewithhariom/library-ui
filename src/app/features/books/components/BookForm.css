@@ -1,6 +1,6 @@
 .book-form-container {
   max-width: 1100px;
-  margin: 24px auto;
+  margin: 6px auto;
   padding: 15px 30px;
   border-radius: 15px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
@@ -48,7 +48,6 @@
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
 }
 
-
 .btn-primary {
   padding: 10px 16px;
   border-radius: 10px;
@@ -67,6 +66,7 @@
   background: white;
   cursor: pointer;
   font-weight: 600;
+  align-self: flex-start;
 }
 
 .btn-secondary:hover {

@@ -9,8 +9,8 @@ const api = axios.create({
 // Request interceptor: attach token
 api.interceptors.request.use(
   (config) => {
-    const { accessToken, user } = getAuth();
-    if (accessToken && user) {
+    const { accessToken } = getAuth();
+    if (accessToken) {
       config.headers.Authorization = `Bearer ${accessToken}`;
     }
     return config;
@@ -117,8 +117,7 @@ export const getRequest = async (url, params = {}) => {
 
 export const postRequest = async (url, data = {}) => {
   try {
-    const response = await api.post(url, data);
-    return response.data;
+    return await api.post(url, data);
   } catch (error) {
     handleError(error);
   }

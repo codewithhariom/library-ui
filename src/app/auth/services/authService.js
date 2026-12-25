@@ -5,13 +5,12 @@ import { clearAuth, getAuth, setAccessToken, setRefreshToken } from "../hooks/us
 export const userLogin= async ({email, password})=>{
     try{
         const response = await postRequest("/auth/login", { email, password });
-        if (response && response?.success) {
-            setAccessToken(response.token);
-            setRefreshToken(response.refreshToken);
-            return true;
-        }else{
-            return false;
+        console.log("response auth login == ", response.data);
+        if (response && response.data?.success) {
+            setAccessToken(response?.data.token);
+            setRefreshToken(response?.data.refreshToken);
         }
+        return response;
     }catch(err){
         throw err;
     }

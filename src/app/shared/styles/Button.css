@@ -82,7 +82,6 @@
   /* This CSS is for the icon itself to give it a little space */
   margin: 0;
 }
-
 .action-buttons .action-button-edit:hover {
   background-color: #E3F2FD; /* Light blue hover background */
   border-color: #2196F3;
@@ -112,4 +111,19 @@
 
 .back-btn:hover {
   color: #000;
+}
+
+.back-button-basic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #333; /* Dark gray for visibility */
+  transition: color 0.2s;
+}
+
+.back-button-basic:hover {
+  color: #007bff;
 }

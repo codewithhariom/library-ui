@@ -1,6 +1,12 @@
+// src/BookForm.jsx
 import React, { useState } from "react";
 import "./BookForm.css";
 import Button from "app/shared/components/Button";
+import InputField from "../../../shared/components/InputField";
+import DropdownField from "../../../shared/components/DropdownField";
+import { toast } from "react-toastify";
+import { createBook } from "../services/bookService";
+import { useNavigate } from "react-router-dom";
 
 export default function BookForm() {
   const [values, setValues] = useState({
@@ -30,52 +36,12 @@ export default function BookForm() {
   const [publishers, setPublishers] = useState(["Pearson", "O'Reilly"]);
   const [authors, setAuthors] = useState(["Thomas H. Cormen", "Robert Lafore"]);
   const [languages, setLanguages] = useState(["English", "Hindi", "Spanish"]);
-
-  const [adding, setAdding] = useState({
-    title: false,
-    subject: false,
-    publisher: false,
-    author: false,
-    language: false,
-  });
-
-  // 🔑 temporary state for new entry text
-  const [newEntry, setNewEntry] = useState({
-    title: "",
-    subject: "",
-    publisher: "",
-    author: "",
-    language: "",
-  });
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setValues((v) => ({ ...v, [name]: value }));
     setErrors((er) => ({ ...er, [name]: undefined }));
-  };
-
-  const handleSelect = (name, value) => {
-    if (value === "__new__") {
-      setAdding((a) => ({ ...a, [name]: true }));
-      setValues((v) => ({ ...v, [name]: "" }));
-    } else {
-      setValues((v) => ({ ...v, [name]: value }));
-    }
-  };
-
-  const saveNewEntry = (name, list, setList) => {
-    if (!newEntry[name].trim()) return;
-    if (!list.includes(newEntry[name])) {
-      setList([...list, newEntry[name]]);
-    }
-    setValues((v) => ({ ...v, [name]: newEntry[name] }));
-    setAdding((a) => ({ ...a, [name]: false }));
-    setNewEntry((ne) => ({ ...ne, [name]: "" }));
-  };
-
-  const cancelNewEntry = (name) => {
-    setAdding((a) => ({ ...a, [name]: false }));
-    setNewEntry((ne) => ({ ...ne, [name]: "" }));
   };
 
   const validate = () => {
@@ -86,110 +52,166 @@ export default function BookForm() {
     return Object.keys(er).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
-    console.log("Submitting:", values);
-    alert("Submitted:\n" + JSON.stringify(values, null, 2));
+    try{
+      const resp= await createBook(values);
+      console.log("Book created successfully:", resp);
+      if(resp && resp?.data?.success)
+        toast.success(resp.data?.message || "Book saved successfully");
+      else
+        toast.error("Failed to save book:"+ resp?.data?.message || "Unknown error");
+    }catch(err){
+      console.log("Error book:", err);
+      toast.error("Failed: " + err?.data?.error || err.message || "Unknown error");
+    }
   };
-
-  const Field = ({ label, name, children }) => (
-    <div className="field">
-      <label htmlFor={name}>{label}</label>
-      {children}
-      {errors[name] && <span className="error">{errors[name]}</span>}
-    </div>
-  );
-
-  // 🔄 helper for dropdown + add new entry
-  const DropdownField = ({ label, name, list, setList, required = false }) => (
-    <Field label={label} name={name}>
-      {!adding[name] ? (
-        <select
-          name={name}
-          value={values[name] || ""}
-          onChange={(e) => handleSelect(name, e.target.value)}
-          className="input"
-          required={required}
-        >
-          <option value="">-- Select {label} --</option>
-          {list.map((item) => (
-            <option key={item} value={item}>{item}</option>
-          ))}
-          <option value="__new__">+ Add new</option>
-        </select>
-      ) : (
-        <div className="inline-input">
-          <input
-            type="text"
-            value={newEntry[name]}
-            onChange={(e) => setNewEntry({ ...newEntry, [name]: e.target.value })}
-            placeholder={`Enter new ${label.toLowerCase()}`}
-            className="input"
-            autoFocus
-          />
-          <button
-            type="button"
-            title="Save"
-            onClick={() => saveNewEntry(name, list, setList)}
-            className="btn-icon"
-          >
-            💾
-          </button>
-          <button
-            type="button"
-            title="Cancel"
-            onClick={() => cancelNewEntry(name)}
-            className="btn-icon"
-          >
-            ❌
-          </button>
-        </div>
-      )}
-    </Field>
-  );
 
   return (
     <div className="book-form-container">
       <h2>Book Form</h2>
       <form onSubmit={handleSubmit} className="book-form">
         <div className="form-grid">
+          <InputField
+            label="Barcode *"
+            name="barcode"
+            value={values.barcode}
+            onChange={handleChange}
+            errors={errors}
+            required
+          />
 
-          {/* Barcode */}
-          <Field label="Barcode *" name="barcode">
-            <input
-              id="barcode"
-              name="barcode"
-              type="text"
-              value={values.barcode}
-              onChange={handleChange}
-              className="input"
-              required
-            />
-          </Field>
+          <DropdownField
+            label="Title *"
+            name="title"
+            list={titles}
+            setList={setTitles}
+            values={values}
+            setValues={setValues}
+            errors={errors}
+            required
+          />
+          <DropdownField
+            label="Subject"
+            name="subject"
+            list={subjects}
+            setList={setSubjects}
+            values={values}
+            setValues={setValues}
+            errors={errors}
+          />
+          <DropdownField
+            label="Publisher"
+            name="publisher"
+            list={publishers}
+            setList={setPublishers}
+            values={values}
+            setValues={setValues}
+            errors={errors}
+          />
+          <DropdownField
+            label="Author"
+            name="author"
+            list={authors}
+            setList={setAuthors}
+            values={values}
+            setValues={setValues}
+            errors={errors}
+          />
+          <DropdownField
+            label="Language"
+            name="language"
+            list={languages}
+            setList={setLanguages}
+            values={values}
+            setValues={setValues}
+            errors={errors}
+          />
 
-          {/* Dropdown fields */}
-          <DropdownField label="Title *" name="title" list={titles} setList={setTitles} required />
-          <DropdownField label="Subject" name="subject" list={subjects} setList={setSubjects} />
-          <DropdownField label="Publisher" name="publisher" list={publishers} setList={setPublishers} />
-          <DropdownField label="Author" name="author" list={authors} setList={setAuthors} />
-          <DropdownField label="Language" name="language" list={languages} setList={setLanguages} />
-
-          {/* Other text fields */}
-          <Field label="Level" name="level"><input type="text" name="level" value={values.level} onChange={handleChange} className="input" /></Field>
-          <Field label="Number of Pages" name="numberOfPages"><input type="number" name="numberOfPages" value={values.numberOfPages} onChange={handleChange} className="input" /></Field>
-          <Field label="Accession Number" name="accessionNumber"><input type="text" name="accessionNumber" value={values.accessionNumber} onChange={handleChange} className="input" /></Field>
-          <Field label="ISBN" name="isbn"><input type="text" name="isbn" value={values.isbn} onChange={handleChange} className="input" /></Field>
-          <Field label="Subtitle" name="subtitle"><input type="text" name="subtitle" value={values.subtitle} onChange={handleChange} className="input" /></Field>
-          <Field label="Shelf Number" name="selfNumber"><input type="text" name="selfNumber" value={values.selfNumber} onChange={handleChange} className="input" /></Field>
-          <Field label="Almira" name="almira"><input type="text" name="almira" value={values.almira} onChange={handleChange} className="input" /></Field>
-          <Field label="Classification Number" name="classficationNumber"><input type="text" name="classficationNumber" value={values.classficationNumber} onChange={handleChange} className="input" /></Field>
-          <Field label="Edition" name="edition"><input type="text" name="edition" value={values.edition} onChange={handleChange} className="input" /></Field>
-          <Field label="Price" name="price"><input type="number" name="price" value={values.price} onChange={handleChange} className="input" /></Field>
-          <Field label="Publication Date" name="publicationDate"><input type="date" name="publicationDate" value={values.publicationDate} onChange={handleChange} className="input" /></Field>
+          <InputField
+            label="Level"
+            name="level"
+            value={values.level}
+            onChange={handleChange}
+            errors={errors}
+          />
+          <InputField
+            label="Number of Pages"
+            name="numberOfPages"
+            type="number"
+            value={values.numberOfPages}
+            onChange={handleChange}
+            errors={errors}
+          />
+          <InputField
+            label="Accession Number"
+            name="accessionNumber"
+            value={values.accessionNumber}
+            onChange={handleChange}
+            errors={errors}
+          />
+          <InputField
+            label="ISBN"
+            name="isbn"
+            value={values.isbn}
+            onChange={handleChange}
+            errors={errors}
+          />
+          <InputField
+            label="Subtitle"
+            name="subtitle"
+            value={values.subtitle}
+            onChange={handleChange}
+            errors={errors}
+          />
+          <InputField
+            label="Shelf Number"
+            name="selfNumber"
+            value={values.selfNumber}
+            onChange={handleChange}
+            errors={errors}
+          />
+          <InputField
+            label="Almira"
+            name="almira"
+            value={values.almira}
+            onChange={handleChange}
+            errors={errors}
+          />
+          <InputField
+            label="Classification Number"
+            name="classficationNumber"
+            value={values.classficationNumber}
+            onChange={handleChange}
+            errors={errors}
+          />
+          <InputField
+            label="Edition"
+            name="edition"
+            value={values.edition}
+            onChange={handleChange}
+            errors={errors}
+          />
+          <InputField
+            label="Price"
+            name="price"
+            type="number"
+            value={values.price}
+            onChange={handleChange}
+            errors={errors}
+          />
+          <InputField
+            label="Publication Date"
+            name="publicationDate"
+            type="date"
+            value={values.publicationDate}
+            onChange={handleChange}
+            errors={errors}
+          />
         </div>
-
-        <Button type="submit" className="btn-primary">Save</Button>
+        <p><Button type="submit" className="btn-primary">Save</Button>&nbsp;
+        <Button type={'button'} className="btn-secondary" onClick={() => navigate(-1)}>Cancel</Button></p>
       </form>
     </div>
   );

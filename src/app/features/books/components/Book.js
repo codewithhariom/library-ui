@@ -2,6 +2,8 @@ import DataTable from "app/shared/components/DataTable";
 import { useState, useEffect } from "react";
 import Loader from "app/shared/components/Loader";
 import Button from "app/shared/components/Button";
+import { getBook } from "../services/bookService";
+import { toast } from "react-toastify";
 
 export default function Book() {
   const [books, setBooks] = useState([]);
@@ -9,33 +11,42 @@ export default function Book() {
 
   useEffect(() => {
     setLoading(true);
-      setBooks([
-        { id: 1, title: "Atomic Habits", author: "James Clear" },
-        { id: 2, title: "Deep Work", author: "Cal Newport" },
-        { id: 3, title: "The Pragmatic Programmer", author: "Andrew Hunt" },
-        { id: 4, title: "Clean Code", author: "Robert C. Martin" },
-        { id: 5, title: "Refactoring", author: "Martin Fowler" },
-        { id: 6, title: "The Lean Startup", author: "Eric Ries" }
-      ]);
-      setLoading(false);
+    const loadBooks = async () => {
+      try {
+        const response = await getBook();
+        setBooks(response.data?.data || []);
+        console.log("response.data?.data ", response.data?.data);
+      } catch (error) {
+        toast.error("Error fetching books: " + (error?.response?.data?.message || error.message || "Unknown Error"));
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadBooks()
   }, []);
 
   const columns = [
-    { Header: "ID", accessor: "id" },
+    { Header: "Barcode", accessor: "barcode" },
     { Header: "Title", accessor: "title" },
     { Header: "Author", accessor: "author" },
+    // { Header: "Publisher", accessor: "publisher" },
+    // { Header: "Subject", accessor: "subject" },
+    // { Header: "Accession No", accessor: "accessionNumber" },
+    // { Header: "ISBN No", accessor: "isbn" },
+    // { Header: "Almira", accessor: "almira" },
+    // { Header: "Self No", accessor: "selfNumber" },
     {
       Header: "Action",
       accessor: "action",
       Cell: ({ row }) => (
         <div className="action-buttons">
-          <Button className={'action-button-edit'} onClick={() => alert(`Edit book ${row?.id}`)}>
+          <Button className={'action-button-edit'} onClick={() => alert(`Edit book ${row?._id}`)}>
             <i className="fas fa-edit"></i>
           </Button>
-          <Button className={'action-button-delete'}>
+          <Button className={'action-button-delete'} onClick={() => alert(`Delete book ${row?._id}`)}>
             <i className="fas fa-trash-alt"></i>
           </Button>
-          <Button className={'action-button-view'}>
+          <Button className={'action-button-view'} onClick={() => alert(`View book ${row?._id}`)}>
             <i className="fas fa-eye"></i>
           </Button>
         </div>
